@@ -1,4 +1,4 @@
-﻿# Sayed Khashana — Web & API Security Researcher
+# Sayed Khashana — Web & API Security Researcher
 
 [![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-Vercel-success?style=flat-square&logo=vercel)](https://portfoliokhashana.vercel.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-Khashana22-181717?style=flat-square&logo=github)](https://github.com/Khashana22)
