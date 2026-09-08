@@ -49,3 +49,4 @@ desktop.ini
 *.sublime-workspace
 *.swp
 *.swo
+.vercel
