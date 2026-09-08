@@ -1,0 +1,34 @@
+.featured-credential {
+  border-color: rgba(200, 243, 106, .7);
+  grid-column: span 3;
+}
+
+.featured-credential > img {
+  aspect-ratio: 1.66;
+}
+
+.featured-credential > div {
+  background: linear-gradient(90deg, rgba(200,243,106,.11), transparent);
+}
+
+.featured-credential h3 {
+  color: var(--lime);
+  font-size: 24px;
+}
+
+.priority-project {
+  background: linear-gradient(145deg, #1a241d, #111613);
+  border-color: rgba(200,243,106,.45);
+}
+
+.priority-project h3 {
+  color: var(--lime);
+  font-size: 19px;
+  line-height: 1.05;
+  margin-top: 38px;
+}
+
+@media (max-width: 850px) {
+  .featured-credential { grid-column: auto; }
+  .featured-credential > img { aspect-ratio: auto; }
+}
