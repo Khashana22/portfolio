@@ -60,12 +60,13 @@ All projects link directly to verified source repositories and live deployments:
 
 | Project | Description | Links |
 | :--- | :--- | :--- |
-| **SK-Security-Assessment** | Discipline behind professional security assessments: defining attack surface, validating findings with evidence, connecting technical observations to remediation. | [GitHub](https://github.com/Khashana22/SK-Security-Assessment) · [Live Demo](https://sk-security-assessment-hl83.vercel.app/) |
-| **Web & API Pentest Case Study Lab** | Dedicated case-study lab documenting web and API penetration-testing practice. | [GitHub](https://github.com/Khashana22/web-api-pentest-case-study-lab) |
-| **Pentest-Playbook** | Structured penetration-testing methodology and reference guide. | [GitHub](https://github.com/Khashana22/Pentest-Playbook) |
-| **pentest** | Penetration-testing work and security learning materials. | [GitHub](https://github.com/Khashana22/pentest) |
-| **portfolio** | Personal web portfolio showcasing security research, credentials, and projects. | [GitHub](https://github.com/Khashana22/portfolio) · [Live Demo](https://portfoliokhashana.vercel.app/) |
-| **power-gym** | Web application demonstrating frontend engineering practices. | [GitHub](https://github.com/Khashana22/power-gym) |
+| **SK Security Assessment** | A simulated engagement on a fictional multi-tenant SaaS, from scope to final report, with evidence and retesting. | [GitHub](https://github.com/Khashana22/SK-Security-Assessment) · [Live Demo](https://sk-security-assessment-hl83.vercel.app/) |
+| **REST API IDOR CTF** | A deliberately vulnerable document API for practising IDOR / BOLA testing, with Docker, tests and a remediation guide. | [GitHub](https://github.com/Khashana22/Sayed-Khashana-REST-API-IDOR-CTF) · [Live Demo](https://sayed-khashana-rest-api-idor-ctf.vercel.app) |
+| **Attack Surface Intelligence** | Asset inventory, risk scoring and change tracking, demonstrated on simulated lab data. | [GitHub](https://github.com/Khashana22/khashana-attack-surface-intelligence) · [Live Demo](https://khashana-attack-surface-intelligenc.vercel.app/) |
+| **Web & API Pentest Case Study Lab** | Eight findings in a fictional SaaS, with evidence, remediation and regression tests. | [GitHub](https://github.com/Khashana22/web-api-pentest-case-study-lab) · [Live Demo](https://temporary-spry-banjo-7ac1m0f.vercel.app) |
+| **AcmeFlow Interactive Report** | A penetration-test report as a web app: attack chain, risk matrix and a printable report. | [GitHub](https://github.com/Khashana22/pentest) · [Live Demo](https://pentest-zeta.vercel.app/case-studies/acmeflow) |
+| **Pentest Playbook** | Practical notes in Arabic on recon, fuzzing, XSS, SQL injection and writing reports. | [GitHub](https://github.com/Khashana22/Pentest-Playbook) |
+| **Power Gym** | A full-stack gym management system in Next.js, NestJS and PostgreSQL, with an Arabic interface. | [GitHub](https://github.com/Khashana22/power-gym) · [Live Demo](https://power-gym-khashana.vercel.app) |
 
 ---
 
@@ -105,20 +106,16 @@ Verified credentials viewable in high resolution within the portfolio lightbox:
 This project is deployed to Vercel production:
 - **Framework**: Static (HTML5 / CSS3 / ES6)
 - **Deployment URL**: [https://portfoliokhashana.vercel.app/](https://portfoliokhashana.vercel.app/)
-- **Configuration**: Managed via ercel.json and linked to GitHub repository Khashana22/portfolio.
+- **Configuration**: Managed via `vercel.json` and linked to GitHub repository Khashana22/portfolio.
 
 To run locally:
-`ash
-# Clone the repository
+
+```bash
 git clone https://github.com/Khashana22/portfolio.git
 cd portfolio
-
-# Test production build
-npm run build
-
-# Start local preview server
-npx serve .
-`
+npm test        # check that the core files are present
+npx serve .     # start a local preview server
+```
 
 ---
 

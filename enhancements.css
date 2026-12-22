@@ -32,3 +32,15 @@
   .featured-credential { grid-column: auto; }
   .featured-credential > img { aspect-ratio: auto; }
 }
+
+.projects-grid { grid-template-columns: repeat(3, 1fr); }
+.project-card { display: flex; flex-direction: column; margin-top: -1px; }
+.project-card .project-links { margin-top: auto; }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+@media (max-width: 850px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 510px) { .projects-grid { grid-template-columns: 1fr; } }
