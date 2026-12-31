@@ -41,6 +41,29 @@ if (progressBar) {
   window.addEventListener('resize', updateProgress);
 }
 
+// Journey timeline: fill the rail and light up dots as steps come into view
+const journeyTrack = document.querySelector('#journeyTrack');
+const journeyFill = document.querySelector('#journeyFill');
+if (journeyTrack && journeyFill) {
+  const steps = [...journeyTrack.querySelectorAll('.journey-step')];
+  const dotObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    entry.target.classList.toggle('in-view', entry.isIntersecting);
+  }), { rootMargin: '-50% 0px -45% 0px' });
+  steps.forEach(step => dotObserver.observe(step));
+
+  let railTicking = false;
+  const updateRail = () => {
+    const rect = journeyTrack.getBoundingClientRect();
+    const viewportMid = window.innerHeight * 0.55;
+    const fraction = (viewportMid - rect.top) / rect.height;
+    journeyFill.style.height = Math.max(0, Math.min(1, fraction)) * 100 + '%';
+    railTicking = false;
+  };
+  updateRail();
+  window.addEventListener('scroll', () => { if (!railTicking) { requestAnimationFrame(updateRail); railTicking = true; } }, { passive: true });
+  window.addEventListener('resize', updateRail);
+}
+
 // Magnetic tilt for cards: subtle 3D rotation + cursor-follow glow
 if (!reduceMotion) {
   document.querySelectorAll('.credential-card, .focus-card, .project-card').forEach(card => {

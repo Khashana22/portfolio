@@ -119,3 +119,32 @@ a:focus-visible, button:focus-visible {
 .cred-stage.no-motion { height: auto; perspective: none; }
 .cred-stage.no-motion .cred-ring { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; width: auto; height: auto; }
 .cred-stage.no-motion .cred-item { position: static; margin: 0; transform: none !important; opacity: 1 !important; }
+
+/* Hero quick stats */
+.hero-stats { display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 54px); margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); max-width: 560px; }
+.hero-stats b { color: var(--lime); display: block; font-size: clamp(1.8rem, 2.6vw, 2.5rem); letter-spacing: -.04em; line-height: 1; }
+.hero-stats small { color: var(--muted); display: block; font-size: 11px; line-height: 1.4; margin-top: 8px; max-width: 150px; }
+@media (max-width: 510px) { .hero-stats { gap: 26px; margin-top: 34px; padding-top: 22px; } }
+
+/* Journey: scroll-filled vertical timeline */
+.journey-track { position: relative; }
+.journey-rail { background: var(--line); bottom: 0; left: 20%; position: absolute; top: 0; transform: translateX(-50%); width: 2px; }
+.journey-rail-fill { background: linear-gradient(var(--lime), var(--orange)); box-shadow: 0 0 10px rgba(200, 243, 106, .5); height: 0%; left: 0; position: absolute; top: 0; width: 100%; }
+.journey-step { position: relative; }
+.journey-dot { background: var(--ink); border: 2px solid var(--line); border-radius: 50%; height: 11px; left: 20%; position: absolute; top: 50%; transform: translate(-50%, -50%); transition: background .3s, border-color .3s, box-shadow .3s; width: 11px; z-index: 1; }
+.journey-step.in-view .journey-dot { background: var(--lime); border-color: var(--lime); box-shadow: 0 0 0 4px rgba(200, 243, 106, .18); }
+@media (max-width: 510px) { .journey-rail, .journey-dot { left: 42px; } }
+
+/* Selected Work: real screenshots on the case study + project cards */
+.case-media { border-bottom: 1px solid rgba(200, 243, 106, .35); margin: -28px -30px 28px; overflow: hidden; }
+.case-media img { display: block; filter: saturate(1.05); height: auto; transition: transform .5s ease; width: 100%; }
+.case-study:hover .case-media img { transform: scale(1.015); }
+.project-card { display: flex; flex-direction: column; padding: 0 0 21px; }
+.project-thumb { border-bottom: 1px solid var(--line); overflow: hidden; }
+.project-thumb img { aspect-ratio: 16 / 10; display: block; object-fit: cover; object-position: top; transition: transform .5s ease; width: 100%; }
+.project-card:hover .project-thumb img { transform: scale(1.04); }
+.project-card span, .project-card h3, .project-card p, .project-card > a { margin-left: 21px; margin-right: 21px; }
+.project-card span { margin-top: 16px; }
+.project-card h3 { margin-top: 10px; }
+.project-card .project-links { margin: 0 21px; }
+@media (max-width: 850px) { .case-media { margin: -20px -20px 20px; } }
