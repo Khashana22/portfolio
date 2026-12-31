@@ -64,56 +64,6 @@ if (journeyTrack && journeyFill) {
   window.addEventListener('resize', updateRail);
 }
 
-// Hero "live recon feed" terminal: typewriter effect, static for reduced motion
-const scopeLines = document.querySelector('#scopeLines');
-if (scopeLines) {
-  const script = [
-    { type: 'cmd', text: 'whoami' },
-    { type: 'dim', text: 'sayed.khashana — web & api security researcher' },
-    { type: 'cmd', text: 'recon target.lab --surface' },
-    { type: 'ok', text: '[+] mapped 14 endpoints' },
-    { type: 'ok', text: '[+] 3 auth flows observed' },
-    { type: 'warn', text: '[!] 1 business-logic path flagged' },
-    { type: 'cmd', text: 'validate finding --evidence' },
-    { type: 'ok', text: '[OK] evidence captured' },
-    { type: 'ok', text: '[OK] impact confirmed' },
-    { type: 'ok', text: '[→] remediation drafted' },
-    { type: 'cmd', text: 'report --status' },
-    { type: 'dim', text: '5 findings · 17-page report · ready for review' },
-  ];
-
-  const renderStatic = () => {
-    scopeLines.innerHTML = script.map(l => `<span class="${l.type}">${l.type === 'cmd' ? '$ ' : '  '}${l.text}</span>`).join('\n');
-  };
-
-  if (reduceMotion) {
-    renderStatic();
-  } else {
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
-    const typeLoop = async () => {
-      while (true) {
-        scopeLines.innerHTML = '';
-        for (const line of script) {
-          const span = document.createElement('span');
-          span.className = line.type;
-          scopeLines.appendChild(span);
-          if (line.type === 'cmd') {
-            span.textContent = '$ ';
-            for (const ch of line.text) { span.textContent += ch; await sleep(26); }
-            await sleep(220);
-          } else {
-            span.textContent = '  ' + line.text;
-            await sleep(260);
-          }
-          scopeLines.appendChild(document.createTextNode('\n'));
-        }
-        await sleep(2400);
-      }
-    };
-    typeLoop();
-  }
-}
-
 // Magnetic tilt for cards: subtle 3D rotation + cursor-follow glow
 if (!reduceMotion) {
   document.querySelectorAll('.credential-card, .focus-card, .project-card').forEach(card => {
