@@ -64,6 +64,45 @@ if (journeyTrack && journeyFill) {
   window.addEventListener('resize', updateRail);
 }
 
+// Hero: live recon feed badge, typewriter effect (static for reduced motion)
+const reconLines = document.querySelector('#reconLines');
+if (reconLines) {
+  const script = [
+    { type: 'cmd', text: 'recon target.lab' },
+    { type: 'ok', text: '[+] 14 endpoints mapped' },
+    { type: 'warn', text: '[!] 1 logic flaw flagged' },
+    { type: 'cmd', text: 'validate --evidence' },
+    { type: 'ok', text: '[OK] impact confirmed' },
+    { type: 'dim', text: 'report ready for review' },
+  ];
+
+  if (reduceMotion) {
+    reconLines.innerHTML = script.map(l => `<span class="${l.type}">${l.type === 'cmd' ? '$ ' : '  '}${l.text}</span>`).join('\n');
+  } else {
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    (async () => {
+      while (true) {
+        reconLines.innerHTML = '';
+        for (const line of script) {
+          const span = document.createElement('span');
+          span.className = line.type;
+          reconLines.appendChild(span);
+          if (line.type === 'cmd') {
+            span.textContent = '$ ';
+            for (const ch of line.text) { span.textContent += ch; await sleep(28); }
+            await sleep(200);
+          } else {
+            span.textContent = '  ' + line.text;
+            await sleep(240);
+          }
+          reconLines.appendChild(document.createTextNode('\n'));
+        }
+        await sleep(2200);
+      }
+    })();
+  }
+}
+
 // Magnetic tilt for cards: subtle 3D rotation + cursor-follow glow
 if (!reduceMotion) {
   document.querySelectorAll('.credential-card, .focus-card, .project-card').forEach(card => {
