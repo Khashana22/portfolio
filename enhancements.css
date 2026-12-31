@@ -71,3 +71,51 @@ a:focus-visible, button:focus-visible {
   .scroll-progress { display: none; }
   .reveal { transition-delay: 0ms !important; }
 }
+
+/* ---- 3D credential carousel ---- */
+.cred-hint { color: var(--muted); font-family: "DM Mono", monospace; font-size: 11px; letter-spacing: .02em; margin: -36px 0 46px; }
+.cred-carousel { position: relative; }
+.cred-stage {
+  --cred-w: 240px; --cred-h: 168px; --cred-cap: 64px; --cred-count: 9;
+  position: relative; height: 480px; margin: 0 auto;
+  perspective: 1800px; perspective-origin: 50% 46%;
+}
+.cred-stage::before {
+  content: ""; position: absolute; left: 50%; bottom: 18px; width: min(86%, 820px); height: 90px;
+  transform: translateX(-50%); background: radial-gradient(closest-side, rgba(200,243,106,.16), transparent 72%);
+  filter: blur(2px); pointer-events: none;
+}
+.cred-ring {
+  position: absolute; top: 50%; left: 50%; width: 0; height: 0;
+  transform-style: preserve-3d; will-change: transform;
+}
+.cred-item {
+  position: absolute; top: 0; left: 0; width: var(--cred-w); height: calc(var(--cred-h) + var(--cred-cap));
+  margin: calc((var(--cred-h) + var(--cred-cap)) / -2) 0 0 calc(var(--cred-w) / -2);
+  background: none; border: 0; padding: 0; cursor: pointer; color: inherit;
+  transform-style: preserve-3d; backface-visibility: hidden;
+}
+.cred-card {
+  display: block; height: 100%; background: #141a17; border: 1px solid var(--line); overflow: hidden;
+  box-shadow: 0 18px 40px -16px rgba(0,0,0,.6); transition: border-color .25s, box-shadow .25s;
+}
+.cred-item.is-active .cred-card { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime), 0 26px 60px -14px rgba(200,243,106,.35); }
+.cred-card img { display: block; width: 100%; height: var(--cred-h); object-fit: cover; }
+.cred-caption { display: block; padding: 9px 12px; height: var(--cred-cap); box-sizing: border-box; }
+.cred-caption small { display: block; color: var(--lime); font-family: "DM Mono", monospace; font-size: 9px; letter-spacing: .04em; }
+.cred-caption b { display: block; color: var(--text); font-size: 12px; font-weight: 700; letter-spacing: -.01em; margin-top: 3px; line-height: 1.25; }
+.cred-resume {
+  position: absolute; top: 10px; right: 0; background: var(--lime); border: 0; color: var(--ink);
+  font-family: "DM Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: .04em;
+  padding: 10px 16px; cursor: pointer; z-index: 5;
+}
+@media (max-width: 850px) {
+  .cred-stage { --cred-w: 190px; --cred-h: 132px; --cred-cap: 60px; height: 400px; perspective: 1300px; }
+}
+@media (max-width: 510px) {
+  .cred-stage { --cred-w: 158px; --cred-h: 110px; --cred-cap: 56px; height: 340px; perspective: 1000px; }
+  .cred-hint { margin-bottom: 30px; }
+}
+.cred-stage.no-motion { height: auto; perspective: none; }
+.cred-stage.no-motion .cred-ring { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; width: auto; height: auto; }
+.cred-stage.no-motion .cred-item { position: static; margin: 0; transform: none !important; opacity: 1 !important; }

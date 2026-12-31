@@ -93,22 +93,101 @@ if (!reduceMotion) {
   });
 }
 
-const triggers = [...document.querySelectorAll('.lightbox-trigger')];
-const dialog = document.querySelector('.lightbox');
-const image = dialog.querySelector('img');
-const caption = dialog.querySelector('figcaption');
-let activeIndex = 0;
-function showImage(index) {
-  activeIndex = (index + triggers.length) % triggers.length;
-  const trigger = triggers[activeIndex];
-  image.src = trigger.dataset.image;
-  image.alt = trigger.querySelector('img')?.alt || trigger.dataset.title;
-  caption.textContent = trigger.dataset.title;
-}
-triggers.forEach((trigger, index) => trigger.addEventListener('click', () => { showImage(index); dialog.showModal(); }));
-dialog.querySelector('.lightbox-close').addEventListener('click', () => dialog.close());
-dialog.querySelector('.lightbox-prev').addEventListener('click', () => showImage(activeIndex - 1));
-dialog.querySelector('.lightbox-next').addEventListener('click', () => showImage(activeIndex + 1));
-dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-dialog.addEventListener('keydown', event => { if (event.key === 'ArrowLeft') showImage(activeIndex - 1); if (event.key === 'ArrowRight') showImage(activeIndex + 1); });
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+// ---- 3D credential carousel: continuously rotating ring, pauses on hover, focuses on click ----
+(() => {
+  const stage = document.querySelector('#credStage');
+  const ring = document.querySelector('#credRing');
+  const resumeBtn = document.querySelector('#credResume');
+  if (!stage || !ring) return;
+  const items = [...ring.querySelectorAll('.cred-item')];
+  const count = items.length;
+  const step = 360 / count;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduceMotion) {
+    stage.classList.add('no-motion');
+    items.forEach(item => item.setAttribute('aria-pressed', 'false'));
+    return; // show every credential plainly, laid out and fully visible, no motion required
+  }
+
+  let radius = 0;
+  function measure() {
+    const w = parseFloat(getComputedStyle(stage).getPropertyValue('--cred-w'));
+    radius = Math.round((w / 2) / Math.tan(Math.PI / count)) + 46;
+  }
+  measure();
+  window.addEventListener('resize', measure);
+
+  let angle = 0;           // current ring rotation (deg)
+  let spinning = !reduceMotion;
+  let paused = false;      // hover pause
+  let focused = -1;        // index of item locked to the front, -1 = none
+  let target = null;       // {from, to, start, duration} when animating to a focused item
+  const SPEED = 6.5;       // degrees / second
+
+  function norm(a) { a %= 360; return a < 0 ? a + 360 : a; }
+  function shortestDelta(from, to) { let d = norm(to - from); if (d > 180) d -= 360; return d; }
+
+  function render() {
+    ring.style.transform = `translate3d(0,0,0) rotateY(${angle}deg)`;
+    items.forEach((item, i) => {
+      const itemAngle = norm(i * step + angle);
+      const rad = (itemAngle * Math.PI) / 180;
+      const front = Math.cos(rad); // 1 = facing viewer, -1 = facing away
+      const isActive = i === focused;
+      const scale = isActive ? 1.18 : 0.74 + 0.3 * Math.max(0, front);
+      const opacity = isActive ? 1 : 0.32 + 0.68 * Math.max(0, front);
+      const z = radius + (isActive ? 70 : 0);
+      item.style.transform = `rotateY(${i * step}deg) translateZ(${z}px) scale(${scale})`;
+      item.style.opacity = opacity.toFixed(2);
+      item.style.zIndex = Math.round(front * 100);
+      item.style.pointerEvents = opacity < 0.2 ? 'none' : 'auto';
+      item.classList.toggle('is-active', isActive);
+      item.setAttribute('aria-pressed', String(isActive));
+    });
+  }
+
+  let last = performance.now();
+  function tick(now) {
+    const dt = (now - last) / 1000;
+    last = now;
+    if (target) {
+      const t = Math.min(1, (now - target.start) / target.duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      angle = target.from + target.delta * eased;
+      if (t >= 1) target = null;
+    } else if (spinning && !paused && focused === -1) {
+      angle += SPEED * dt;
+    }
+    render();
+    requestAnimationFrame(tick);
+  }
+
+  function focusItem(i) {
+    focused = i;
+    target = { from: angle, delta: shortestDelta(angle, -i * step), start: performance.now(), duration: 650 };
+    resumeBtn.hidden = false;
+  }
+  function resume() {
+    focused = -1;
+    target = null;
+    paused = false;
+    resumeBtn.hidden = true;
+  }
+
+  items.forEach((item, i) => {
+    item.addEventListener('click', () => { focused === i ? resume() : focusItem(i); });
+  });
+  resumeBtn.addEventListener('click', resume);
+  stage.addEventListener('mouseenter', () => { paused = true; });
+  stage.addEventListener('mouseleave', () => { paused = false; });
+  stage.addEventListener('focusin', () => { paused = true; });
+  stage.addEventListener('focusout', () => { paused = false; });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && focused !== -1) resume(); });
+
+  measure();
+  render();
+  requestAnimationFrame(t => { last = t; requestAnimationFrame(tick); });
+})();
