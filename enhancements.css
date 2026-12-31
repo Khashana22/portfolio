@@ -151,6 +151,17 @@ a:focus-visible, button:focus-visible {
 .journey-step.in-view .journey-dot { background: var(--lime); border-color: var(--lime); box-shadow: 0 0 0 4px rgba(200, 243, 106, .18); }
 @media (max-width: 510px) { .journey-rail, .journey-dot { left: 42px; } }
 
+/* Journey: on-site work proof, crossfading inline on its step */
+.journey-step.has-proof { grid-template-columns: 20% 1fr 112px; }
+.journey-proof { height: 78px; position: relative; width: 112px; }
+.journey-proof img { border: 1px solid var(--line); height: 100%; left: 0; object-fit: cover; position: absolute; top: 0; width: 100%; }
+.journey-proof img.is-a { animation: journey-fade 7s ease-in-out infinite; }
+.journey-proof img.is-b { animation: journey-fade 7s ease-in-out infinite reverse; }
+@keyframes journey-fade { 0%, 42% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
+@media (max-width: 850px) { .journey-step.has-proof { grid-template-columns: 20% 1fr; } .journey-proof { grid-column: 1 / -1; height: 64px; justify-self: start; margin-top: 10px; width: 92px; } }
+@media (max-width: 510px) { .journey-step.has-proof { grid-template-columns: 68px 1fr; } }
+@media (prefers-reduced-motion: reduce) { .journey-proof img { animation: none; } .journey-proof img.is-a { opacity: 1; } .journey-proof img.is-b { opacity: 0; } }
+
 /* Selected Work: real screenshots on the case study + project cards */
 .case-media { border-bottom: 1px solid rgba(200, 243, 106, .35); margin: -28px -30px 28px; overflow: hidden; }
 .case-media img { display: block; filter: saturate(1.05); height: auto; transition: transform .5s ease; width: 100%; }
