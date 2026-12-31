@@ -44,3 +44,30 @@ a:focus-visible, button:focus-visible {
 
 @media (max-width: 850px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 510px) { .projects-grid { grid-template-columns: 1fr; } }
+
+.about-photo { margin-top: 28px; }
+.about-photo img { width: 100%; display: block; border: 1px solid var(--line); filter: grayscale(.2) contrast(1.05); }
+.about-photo figcaption { color: var(--muted); font-family: "DM Mono", monospace; font-size: 9px; letter-spacing: .06em; margin-top: 8px; }
+
+/* Scroll progress indicator */
+.scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--lime), var(--orange)); z-index: 60; transition: width .12s linear; box-shadow: 0 0 12px rgba(200, 243, 106, .55); }
+
+/* Staggered reveal: each .reveal gets a --d index set by JS; falls back to 0 */
+.reveal { transition-delay: calc(var(--d, 0) * 70ms); }
+
+/* Magnetic tilt targets */
+.tilt { transform-style: preserve-3d; will-change: transform; }
+.tilt-glow { position: absolute; inset: 0; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 243, 106, .14), transparent 68%); opacity: 0; transition: opacity .35s ease; pointer-events: none; z-index: 1; }
+.tilt:hover .tilt-glow { opacity: 1; }
+.credential-card, .focus-card, .project-card { position: relative; }
+
+/* Hero parallax layers */
+.hero-grid, .signal { transition: transform .25s ease-out; }
+
+/* Magnetic buttons */
+.button { transition: transform .18s ease, background .2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display: none; }
+  .reveal { transition-delay: 0ms !important; }
+}
